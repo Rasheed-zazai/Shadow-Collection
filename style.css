@@ -1,0 +1,253 @@
+/* ---------------------------------------- */
+/* Colors */
+
+:root {
+    --background: #F5F7FB;
+    --card: #FFFFFF;
+    --text: #172034;
+    --text-light: #6E7890;
+    --primary: #635BFF;
+    --primary-light: #EEEDFF;
+    --border: #E6EAF1;
+    --success: #2FBF71;
+}
+
+/* These colors are used when JavaScript adds .dark to body */
+body.dark {
+    --background: #10131C;
+    --card: #191E2A;
+    --text: #F4F6FB;
+    --text-light: #A5AEC2;
+    --primary: #ABA6FF;
+    --primary-light: #2A2949;
+    --border: #2C3445;
+    --success: #55D68B;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: "Gabarito", sans-serif;
+    transition: 0.3s;
+}
+
+/* ---------------------------------------- */
+/* Top area */
+
+.container-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 10%;
+    border-bottom: 1px solid var(--border);
+}
+
+.log {
+    color: var(--text);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.log span,
+.first-one h1 span {
+    color: var(--primary);
+}
+
+.mode {
+    padding: 10px 17px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.mode i {
+    margin-right: 5px;
+    color: var(--primary);
+}
+
+.mode:hover {
+    border-color: var(--primary);
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 5% 70px;
+}
+
+.first-one {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 55px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.left-side {
+    max-width: 620px;
+}
+
+.left-side p:first-child {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.left-side h1 {
+    margin: 17px 0;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+}
+
+.left-side p:last-child {
+    max-width: 480px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.quick-card {
+    min-width: 240px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 12px 30px rgba(23, 32, 52, 0.08);
+}
+
+.quick-card i {
+    color: var(--primary);
+    font-size: 30px;
+}
+
+.quick-card p {
+    margin-top: 18px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.last-part {
+    display: flex;
+    justify-content: space-between;
+    padding: 22px 0;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* ---------------------------------------- */
+/* Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding-top: 30px;
+}
+
+.card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.preview {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--background);
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.card h3 {
+    margin: 20px 0 9px;
+    color: var(--text);
+    font-size: 18px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 12px;
+}
+
+.value {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.value:hover {
+    background: var(--success);
+}
+
+.value i {
+    margin-right: 5px;
+}
+
+/* ---------------------------------------- */
+/* Phone */
+
+@media (max-width: 750px) {
+    .first-one {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .quick-card {
+        width: 100%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .container-nav {
+        padding: 18px 7%;
+    }
+
+    .last-part {
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* ------------------------------- */
+/* Done by Rasheed Ullah Zazai */
